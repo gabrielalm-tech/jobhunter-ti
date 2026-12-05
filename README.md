@@ -1,121 +1,110 @@
-JobHunter TI
+# JobHunter TI 🎯
 
-O JobHunter TI é um sistema desenvolvido em Python para organizar vagas de emprego e acompanhar o andamento das candidaturas em um único lugar.
+Sistema desenvolvido em **Python** para centralizar vagas de emprego em TI e acompanhar o andamento das candidaturas pelo terminal, com persistência de dados em **JSON**.
 
-O projeto nasceu de um problema real: as oportunidades aparecem em diferentes plataformas, como LinkedIn, Indeed, Glassdoor, CIEE, InfoJobs, Catho e sites de empresas. Muitas vagas acabam se perdendo entre e-mails, páginas e formulários de candidatura.
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![JSON](https://img.shields.io/badge/JSON-000000?style=for-the-badge&logo=json&logoColor=white)
+![PyCharm](https://img.shields.io/badge/PyCharm-000000?style=for-the-badge&logo=pycharm&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
+![Status](https://img.shields.io/badge/Status-Em_Desenvolvimento-yellow?style=for-the-badge)
 
-A proposta do JobHunter TI é centralizar essas informações e, futuramente, ajudar o usuário a descobrir novas oportunidades com mais rapidez.
-Status do projeto
+---
 
-🚧 Projeto em desenvolvimento.
+## 💡 Sobre o Projeto
 
-A versão atual funciona pelo terminal e utiliza um arquivo JSON para manter as vagas salvas mesmo após o encerramento do programa.
-Funcionalidades implementadas
+O projeto nasceu de um problema real: as oportunidades aparecem espalhadas em diversas plataformas — como **LinkedIn**, **Indeed**, **Glassdoor**, **CIEE**, **InfoJobs**, **Catho** e sites de empresas — e muitas vagas acabam se perdendo entre e-mails, páginas e formulários de candidatura.
 
-    Cadastrar uma nova vaga
-    Gerar um identificador único para cada vaga
-    Listar todas as vagas cadastradas
-    Pesquisar vagas por empresa, cargo ou status
-    Atualizar o status de uma candidatura
-    Validar o ID informado pelo usuário
-    Salvar as vagas em um arquivo JSON
-    Carregar automaticamente as vagas ao iniciar o programa
-    Manter as alterações após o encerramento do sistema
+A proposta do **JobHunter TI** é centralizar essas informações em um único local, permitir o controle de cada etapa seletiva e, futuramente, ajudar a descobrir novas oportunidades com mais rapidez.
 
-Informações de uma vaga
+> **Zero dependências externas:** O projeto utiliza apenas recursos da biblioteca padrão do Python (`json`, `pathlib`), dispensando instalações com `pip`.
 
-Cada vaga possui:
+---
 
-    ID
-    Empresa
-    Cargo
-    Link
-    Status
+## ✅ Funcionalidades Implementadas
 
-Os status utilizados no planejamento do projeto são:
+- [x] **Cadastro de vagas** com geração automática de identificador único (`ID`)
+- [x] **Listagem completa** de todas as oportunidades registradas
+- [x] **Pesquisa inteligente** por empresa, cargo ou status
+- [x] **Atualização de status** com validação de `ID` e tratamento de entradas inválidas
+- [x] **Persistência automática** em arquivo `JSON` (salva alterações e carrega os dados ao iniciar)
 
-    Candidatado
-    Em análise
-    Entrevista
-    Teste técnico
-    Aprovado
-    Rejeitado
+---
 
-Tecnologias e conceitos utilizados
+## 📋 Estrutura de Dados da Vaga
 
-    Python
-    Programação orientada a objetos
-    Classes e objetos
-    Funções
-    Listas
-    Estruturas condicionais
-    Laços de repetição
-    Tratamento de exceções com try e except
-    Importação de módulos
-    Persistência de dados com JSON
-    Manipulação de caminhos com pathlib
-    Separação de responsabilidades
+Cada vaga cadastrada é representada como um objeto com os seguintes atributos:
 
-O projeto utiliza apenas recursos da biblioteca padrão do Python. Portanto, a versão atual não precisa de dependências externas instaladas com pip.
-Estrutura do projeto
+| Campo | Descrição | Exemplo |
+| :--- | :--- | :--- |
+| **`id`** | Identificador único gerado automaticamente | `1` |
+| **`empresa`** | Nome da empresa contratante | `TechCorp` |
+| **`cargo`** | Título ou posição da vaga | `Desenvolvedor Python Júnior` |
+| **`link`** | URL da página da vaga ou candidatura | `https://...` |
+| **`status`** | Etapa atual do processo seletivo | `Candidatado` |
 
+**Fluxo de status planejado:**
+`Candidatado` ➔ `Em análise` ➔ `Entrevista` ➔ `Teste técnico` ➔ `Aprovado` / `Rejeitado`
+
+---
+
+## 📂 Estrutura e Arquitetura do Projeto
+
+```text
 jobhunter_ti/
-├── main.py
-├── README.md
+├── main.py              # Interface de terminal e menu principal
+├── README.md            # Documentação do projeto
 ├── models/
-│   └── vaga.py
+│   └── vaga.py          # Definição da classe Vaga
 ├── services/
-│   └── sistema.py
+│   └── sistema.py       # Regras de negócio, busca e persistência JSON
 ├── data/
-│   └── vagas.json
+│   └── vagas.json       # Base de dados local das candidaturas
 ├── docs/
-│   └── requisitos.md
-└── tests/
+│   └── requisitos.md    # Escopo, requisitos e planejamento
+└── tests/               # Reservada para testes automatizados futuros
+```
 
-Responsabilidade dos arquivos
+| Arquivo / Diretório | Responsabilidade |
+| :--- | :--- |
+| **`main.py`** | Apresenta o menu, recebe as escolhas do usuário e aciona as funções do sistema |
+| **`models/vaga.py`** | Define a classe `Vaga` e estrutura os atributos de cada oportunidade |
+| **`services/sistema.py`** | Concentra as regras de negócio: cadastro, busca, atualização e leitura/gravação em JSON |
+| **`data/vagas.json`** | Armazena os registros salvos entre as execuções do programa |
+| **`docs/requisitos.md`** | Documenta o problema, objetivos, requisitos e evolução planejada |
+| **`tests/`** | Diretório preparado para os futuros testes automatizados |
 
-    main.py: apresenta o menu, recebe as escolhas do usuário e chama as funções do sistema.
-    models/vaga.py: define a classe Vaga e os dados que representam uma oportunidade.
-    services/sistema.py: contém as regras do sistema, como cadastro, busca, atualização, salvamento e carregamento.
-    data/vagas.json: armazena as vagas cadastradas.
-    docs/requisitos.md: registra o problema, o objetivo, os requisitos e a evolução planejada.
-    tests/: reservada para os testes automatizados que serão adicionados futuramente.
+**Fluxo de camadas:**
+```text
+main.py  ➔  services/sistema.py  ➔  models/vaga.py  ➔  data/vagas.json
+```
 
-Arquitetura atual
+---
 
-O projeto foi organizado para separar as responsabilidades:
+## 🚀 Como Executar
 
-main.py
-   ↓
-services/sistema.py
-   ↓
-models/vaga.py
-   ↓
-data/vagas.json
+### Pré-requisitos
+- **Python 3** instalado
+- **PyCharm**, **VS Code** ou terminal compatível
 
-O main.py cuida da interação com o usuário. O sistema.py executa as regras da aplicação. O vaga.py representa cada vaga como um objeto. O arquivo vagas.json mantém os dados armazenados.
-Como executar
-Requisitos
+### Passo a passo
 
-Python 3 instalado
-PyCharm, VS Code ou outro editor compatível com Python
+1. Clone o repositório:
+   ```bash
+   git clone https://github.com/gabrielalm-tech/jobhunter-ti.git
+   ```
+2. Acesse a pasta do projeto:
+   ```bash
+   cd jobhunter-ti
+   ```
+3. Execute a aplicação:
+   ```bash
+   python main.py
+   ```
+   *(Em sistemas Linux/macOS, utilize `python3 main.py` se necessário.)*
 
-Passos
+### Menu do Terminal
 
-Clone ou baixe este repositório.
-Abra a pasta do projeto no PyCharm ou em outro editor.
-Certifique-se de que o interpretador Python está configurado.
-
-Execute o arquivo:
-
-python main.py
-
-Dependendo da configuração do sistema, pode ser necessário usar:
-
-python3 main.py
-
-Menu atual
-
+```text
 === GERENCIADOR DE VAGAS ===
 
 1 - Cadastrar vaga
@@ -123,62 +112,39 @@ Menu atual
 3 - Pesquisar vaga
 4 - Atualizar status
 0 - Sair
+```
 
-Persistência dos dados
+> **Dica para versionamento:** Para publicar ou compartilhar o projeto sem expor suas candidaturas pessoais, mantenha o arquivo `data/vagas.json` apenas com uma lista vazia: `[]`.
 
-As vagas são armazenadas em:
+---
 
-data/vagas.json
+## 🗺️ Roadmap
 
-Ao iniciar o programa, os registros do arquivo são carregados e transformados novamente em objetos da classe Vaga.
+### Próximos Passos
+- [ ] Validar os status permitidos na entrada de dados
+- [ ] Adicionar data da candidatura e data da entrevista
+- [ ] Aprimorar mensagens e validações no terminal
+- [ ] Implementar testes automatizados na pasta `tests/`
+- [ ] Desenvolver interface gráfica (GUI)
 
-Quando uma vaga é cadastrada ou tem seu status atualizado, a lista é salva novamente no arquivo. Dessa forma, os dados não são perdidos ao encerrar o sistema.
+### Evoluções Futuras
+- [ ] Dashboard de acompanhamento de candidaturas e filtros avançados
+- [ ] Leitura automática de e-mails para detectar novas oportunidades e atualizações
+- [ ] Sistema de notificações de novas vagas
+- [ ] Integração com APIs e fontes externas de emprego
+- [ ] Migração do armazenamento de `JSON` para **SQLite** e criação de versão **Web**
 
-Para distribuir ou publicar o projeto sem dados pessoais, o arquivo pode ser mantido com uma lista vazia:
+---
 
-[]
+## 🧠 Tecnologias & Conceitos Praticados
 
-Roadmap
-Próximos passos
+- **Python & POO:** Classes, objetos, métodos especiais (`__init__`, `__str__`) e encapsulamento de dados
+- **Arquitetura Modular:** Separação de responsabilidades entre interface (`main`), serviços (`services`) e modelos (`models`)
+- **Estruturas & Fluxo:** Listas, compreensão/iteração, condicionais, laços `while` e tratamento de exceções (`try` / `except`)
+- **Persistência & Arquivos:** Serialização/desserialização com `json` e manipulação segura de caminhos com `pathlib`
 
-Criar uma interface gráfica
-Validar os status permitidos
-Adicionar data da candidatura
-Adicionar data da entrevista
-Melhorar as mensagens e validações
-Criar testes automatizados
-Publicar a primeira versão no GitHub
+---
 
-Evoluções futuras
+## 👨‍💻 Autor
 
-Criar um dashboard de candidaturas
-Adicionar filtros avançados
-Ler automaticamente e-mails relacionados a vagas
-Identificar novas oportunidades recebidas por e-mail
-Enviar notificações sobre novas vagas
-Integrar APIs e fontes externas
-Migrar o armazenamento de JSON para SQLite
-Criar uma versão web
-
-Objetivo de longo prazo
-
-A evolução planejada é transformar o JobHunter TI em uma ferramenta capaz de centralizar candidaturas, identificar novas oportunidades e reduzir o tempo entre a publicação de uma vaga e a candidatura do usuário.
-Aprendizados
-
-Este projeto está sendo desenvolvido como meu primeiro projeto completo em Python.
-
-Durante o desenvolvimento, estou praticando:
-
-análise de um problema real;
-definição de requisitos e de um MVP;
-modelagem de entidades;
-organização de arquivos e módulos;
-programação orientada a objetos;
-tratamento de entradas inválidas;
-pesquisa e alteração de objetos em listas;
-persistência de dados;
-depuração de erros;
-evolução incremental de software.
-
-Autor
-Desenvolvido por Gabriel Ribeiro Almeida, estudante de Técnico em Informática e Tecnologia em Análise e Desenvolvimento de Sistemas.
+Desenvolvido por **Gabriel Ribeiro Almeida** — estudante de Técnico em Informática e Tecnologia em Análise e Desenvolvimento de Sistemas.
