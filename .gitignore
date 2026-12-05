@@ -1,0 +1,18 @@
+# Ambiente virtual
+.venv/
+venv/
+
+# Configurações do PyCharm
+.idea/
+
+# Cache e arquivos compilados do Python
+__pycache__/
+*.py[cod]
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+
+# Arquivos temporários
+*.log
+*.tmp
